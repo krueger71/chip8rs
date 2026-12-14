@@ -343,12 +343,13 @@ impl Chip8 {
                 }
             }
             Skp(x) => {
-                if self.keyboard[self.registers[x] as usize] {
+                // Only the low nibble names a key; a higher value would index past the keyboard
+                if self.keyboard[(self.registers[x] & 0xF) as usize] {
                     self.pc += 2;
                 }
             }
             Sknp(x) => {
-                if !self.keyboard[self.registers[x] as usize] {
+                if !self.keyboard[(self.registers[x] & 0xF) as usize] {
                     self.pc += 2;
                 }
             }
